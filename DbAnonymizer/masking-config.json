@@ -1,0 +1,27 @@
+{
+  "ConnectionString": "Host=localhost;Database=dbanonymizerdb;Username=postgres;Password=postgres",
+  "DatabaseType": "PostgreSQL",
+  "Tables": [
+    {
+      "Schema": "public",
+      "TableName": "Users",
+      "PrimaryKeyColumn": "Id",
+      "Columns": [
+        { "ColumnName": "FullName", "Strategy": "Name" },
+        { "ColumnName": "Email", "Strategy": "Email" },
+        { "ColumnName": "DateOfBirth", "Strategy": "RandomString" }
+      ]
+    },
+    {
+      "Schema": "public",
+      "TableName": "Patients",
+      "PrimaryKeyColumn": "PatientId",
+      "Columns": [
+        { "ColumnName": "PhoneNumber", "Strategy": "Phone" },
+        { "ColumnName": "Address", "Strategy": "Address" },
+        { "ColumnName": "EmergencyContact", "Strategy": "Name" },
+        { "ColumnName": "SSN", "Strategy": "Fixed", "FixedValue": "XXX-XX-XXXX" }
+      ]
+    }
+  ]
+}
